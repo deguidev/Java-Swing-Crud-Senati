@@ -36,14 +36,18 @@ public class JFrameMenu extends javax.swing.JFrame {
     private void initComponents() {
 
         jCheckBoxMenuItem1 = new javax.swing.JCheckBoxMenuItem();
+        jLabel1 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenuPerfil = new javax.swing.JMenu();
         jMenuCrudPerseona = new javax.swing.JMenu();
+        jMenu1 = new javax.swing.JMenu();
 
         jCheckBoxMenuItem1.setSelected(true);
         jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setText("agrege algo");
 
         jMenuBar1.setPreferredSize(new java.awt.Dimension(150, 50));
 
@@ -61,6 +65,10 @@ public class JFrameMenu extends javax.swing.JFrame {
                 jMenuCrudPerseonaMouseClicked(evt);
             }
         });
+
+        jMenu1.setText("jMenu1");
+        jMenuCrudPerseona.add(jMenu1);
+
         jMenuBar1.add(jMenuCrudPerseona);
 
         setJMenuBar(jMenuBar1);
@@ -69,11 +77,17 @@ public class JFrameMenu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1500, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(218, 218, 218)
+                .addComponent(jLabel1)
+                .addContainerGap(1220, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 750, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(133, 133, 133)
+                .addComponent(jLabel1)
+                .addContainerGap(601, Short.MAX_VALUE))
         );
 
         pack();
@@ -131,6 +145,8 @@ public class JFrameMenu extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JCheckBoxMenuItem jCheckBoxMenuItem1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenu jMenuCrudPerseona;
     private javax.swing.JMenu jMenuPerfil;
