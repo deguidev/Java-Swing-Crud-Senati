@@ -9,7 +9,7 @@ public class Persona {
     private String fechaNacimiento;
     private String direccion;
     private int numeroDocumento;
-
+ 
     public int getIdPersona() {
         return idPersona;
     }
@@ -44,21 +44,17 @@ public class Persona {
 
     public String getDireccion() {
         return direccion;
-    }
+    };
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
-    }
+    };
 
     public int getNumeroDocumento() {
         return numeroDocumento;
-    }
+    };
 
     public void setNumeroDocumento(int numeroDocumento) {
         this.numeroDocumento = numeroDocumento;
-    }
-    
-    
-    
-    
+    };
 }
