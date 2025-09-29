@@ -1,5 +1,6 @@
 package com.deguidev.crud.presentacion;
 
+import com.deguidev.crud.persistencia.PersonaDAO;
 import java.awt.Dimension;
 
 public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
@@ -9,6 +10,11 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         this.setSize(new Dimension(800,650));
         this.setTitle("Gestión Persona");
     }
+    
+    
+    
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -145,6 +151,9 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         System.out.println("Nombre: " + textNombres.getText());
         System.out.println("Apellidos: " + textApellidos.getText());
 
+        PersonaDAO personaDAO = new PersonaDAO();
+        String mensaje = personaDAO.insertarPersona();
+        System.out.println(mensaje);
     }//GEN-LAST:event_btnGuardarMouseClicked
 
 
