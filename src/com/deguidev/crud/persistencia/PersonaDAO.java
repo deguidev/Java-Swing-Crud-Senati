@@ -1,6 +1,7 @@
 
 package com.deguidev.crud.persistencia;
 
+import com.deguidev.crud.datos.Persona;
 import com.deguidev.crud.db.ConexionOracle;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -14,7 +15,7 @@ public class PersonaDAO {
         this.connection=ConexionOracle.getConnection();
     }
     
-    public String insertarPersona(){
+    public String insertarPersona(Persona p){
         String comandoSql = """
                             INSERT INTO PERSONA(
                             ID_PERSONA,
@@ -28,11 +29,11 @@ public class PersonaDAO {
                             )
                             """;
         try(PreparedStatement ps = connection.prepareStatement(comandoSql)){
-            ps.setString(1, "Raul Frank");
-            ps.setString(2, "Lipa Choque");
-            ps.setString(3, "12-12-2025");
-            ps.setString(4, "Jiron sin Dirección");
-            ps.setInt(5, 12345673);
+            ps.setString(1, p.getNombres());
+            ps.setString(2, p.getApellidos());
+            ps.setString(3, p.getFechaNacimiento());
+            ps.setString(4, p.getDireccion());
+            ps.setInt(5, p.getNumeroDocumento());
             //ejecutar
             ps.execute();
             connection.commit();
@@ -46,7 +47,25 @@ public class PersonaDAO {
         }
     }
     
-    
+    public String eliminarPerseona(int idPersona){
+        String query =  """
+                        DELETE  FROM PERSONA
+                        WHERE ID_PERSONA = ?
+                        """;
+        try(PreparedStatement ps = connection.prepareStatement(query)){
+            ps.setInt(1, idPersona);
+            //ejecutar
+            ps.execute();
+            connection.commit();
+            return "Persona Eliminada con Éxito";
+        } catch (SQLException e) {
+            try {
+                connection.rollback();
+            } catch (Exception ex) {
+            }
+            return "Persona no Eliminada: " + e.getMessage();
+        }
+    }
     
     
     

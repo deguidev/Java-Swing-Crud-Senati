@@ -1,7 +1,9 @@
 package com.deguidev.crud.presentacion;
 
+import com.deguidev.crud.datos.Persona;
 import com.deguidev.crud.persistencia.PersonaDAO;
 import java.awt.Dimension;
+import javax.swing.JOptionPane;
 
 public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
 
@@ -82,6 +84,11 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         jPanel1.add(textDireccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 330, 210, 30));
 
         btnEliminar.setText("ELIMINAR");
+        btnEliminar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnEliminarMouseClicked(evt);
+            }
+        });
         btnEliminar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEliminarActionPerformed(evt);
@@ -150,11 +157,30 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         
         System.out.println("Nombre: " + textNombres.getText());
         System.out.println("Apellidos: " + textApellidos.getText());
+        
+        
+        Persona p = new Persona();
+        p.setNombres(textNombres.getText());
+        p.setApellidos(textApellidos.getText());
+        p.setFechaNacimiento(textFechaNacimiento.getText());
+        p.setDireccion(textDireccion.getText());
+        p.setNumeroDocumento(Integer.parseInt(textDocumento.getText()));
 
         PersonaDAO personaDAO = new PersonaDAO();
-        String mensaje = personaDAO.insertarPersona();
+        String mensaje = personaDAO.insertarPersona(p);
+        
+        JOptionPane.showMessageDialog(this, mensaje);
+        
         System.out.println(mensaje);
     }//GEN-LAST:event_btnGuardarMouseClicked
+
+    private void btnEliminarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEliminarMouseClicked
+        System.out.println("aqui el boton eliminar persona");
+        
+        PersonaDAO pdao = new PersonaDAO();
+        String mensaje = pdao.eliminarPerseona(43);
+        JOptionPane.showMessageDialog(this, mensaje);
+    }//GEN-LAST:event_btnEliminarMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
