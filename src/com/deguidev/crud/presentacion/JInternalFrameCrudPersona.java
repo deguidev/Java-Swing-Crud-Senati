@@ -3,7 +3,9 @@ package com.deguidev.crud.presentacion;
 import com.deguidev.crud.datos.Persona;
 import com.deguidev.crud.persistencia.PersonaDAO;
 import java.awt.Dimension;
+import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
 
@@ -11,10 +13,29 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         initComponents();
         this.setSize(new Dimension(800,650));
         this.setTitle("Gestión Persona");
+        listarPersona();
     }
     
-    
-    
+    private DefaultTableModel modeloTabla;
+    public void listarPersona(){
+        PersonaDAO pdao = new PersonaDAO();
+        List<Persona> listaPersonas = pdao.listarPersona();
+        
+        modeloTabla = new DefaultTableModel(new String[]{"ID","NOMBRES","APELLIDOS","NUMERO_DOC", "DIRECCION", "FECHA_NACIMIENTO"},0);
+        tablePersona.setModel(modeloTabla);
+        
+        for( Persona p : listaPersonas){
+            modeloTabla.addRow(new Object[]{
+                p.getIdPersona(),
+                p.getNombres(),
+                p.getApellidos(),
+                p.getNumeroDocumento(),
+                p.getDireccion(),
+                p.getFechaNacimiento()
+            });
+        }
+        
+    }
     
     
 
@@ -41,7 +62,7 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         textDireccion = new javax.swing.JTextField();
         btnEliminar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tablePersona = new javax.swing.JTable();
         btnGuardar = new javax.swing.JButton();
         btnActualizar = new javax.swing.JButton();
 
@@ -96,18 +117,15 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         });
         jPanel1.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 540, 210, 30));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tablePersona.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tablePersona);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 90, -1, -1));
 
@@ -158,7 +176,6 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         System.out.println("Nombre: " + textNombres.getText());
         System.out.println("Apellidos: " + textApellidos.getText());
         
-        
         Persona p = new Persona();
         p.setNombres(textNombres.getText());
         p.setApellidos(textApellidos.getText());
@@ -169,6 +186,7 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         PersonaDAO personaDAO = new PersonaDAO();
         String mensaje = personaDAO.insertarPersona(p);
         
+        listarPersona();
         JOptionPane.showMessageDialog(this, mensaje);
         
         System.out.println(mensaje);
@@ -177,8 +195,12 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
     private void btnEliminarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEliminarMouseClicked
         System.out.println("aqui el boton eliminar persona");
         
+        int filaSeleccionada = tablePersona.getSelectedRow();
+        int idPersona = Integer.parseInt(modeloTabla.getValueAt(filaSeleccionada, 0).toString());
+        
         PersonaDAO pdao = new PersonaDAO();
-        String mensaje = pdao.eliminarPerseona(43);
+        String mensaje = pdao.eliminarPerseona(idPersona);
+        listarPersona();
         JOptionPane.showMessageDialog(this, mensaje);
     }//GEN-LAST:event_btnEliminarMouseClicked
 
@@ -195,7 +217,7 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tablePersona;
     private javax.swing.JTextField textApellidos;
     private javax.swing.JTextField textDireccion;
     private javax.swing.JTextField textDocumento;

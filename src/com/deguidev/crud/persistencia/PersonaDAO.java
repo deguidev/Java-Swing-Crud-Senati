@@ -6,6 +6,10 @@ import com.deguidev.crud.db.ConexionOracle;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Connection;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PersonaDAO {
     
@@ -68,5 +72,29 @@ public class PersonaDAO {
     }
     
     
+    public List<Persona> listarPersona(){
+        
+        List<Persona> listaPersonas = new ArrayList<>();
+        
+        String query = "select * from persona";
+        try(Statement st = connection.createStatement();
+                ResultSet rs = st.executeQuery(query) ) {
+            
+            while(rs.next()){
+                Persona p = new Persona();
+                p.setIdPersona(rs.getInt("ID_PERSONA"));
+                p.setNombres(rs.getString("NOMBRES"));
+                p.setApellidos(rs.getString("APELLIDOS"));
+                p.setFechaNacimiento(null);
+                p.setNumeroDocumento(rs.getInt("NUMERO_DOCUMENTO"));
+                p.setDireccion(rs.getString("DIRECCION"));
+                listaPersonas.add(p);
+            }
+        } catch (SQLException e) {
+            System.out.println("ERRRRRRRRROR: "+e.getMessage());
+        }
+       return listaPersonas;
+    }
+   
     
 }
