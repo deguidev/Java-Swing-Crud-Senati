@@ -76,7 +76,16 @@ public class PersonaDAO {
         
         List<Persona> listaPersonas = new ArrayList<>();
         
-        String query = "select * from persona";
+        String query = """
+                       SELECT 
+                       ID_PERSONA ,
+                       nombres,
+                       apellidos,
+                       numero_documento,
+                       direccion,
+                       TO_CHAR(FECHA_NACIMIENTO, 'DD-MM-YYYY') AS FECHA_NACIMIENTO
+                       from persona
+                       """;
         try(Statement st = connection.createStatement();
                 ResultSet rs = st.executeQuery(query) ) {
             
@@ -85,7 +94,7 @@ public class PersonaDAO {
                 p.setIdPersona(rs.getInt("ID_PERSONA"));
                 p.setNombres(rs.getString("NOMBRES"));
                 p.setApellidos(rs.getString("APELLIDOS"));
-                p.setFechaNacimiento(null);
+                p.setFechaNacimiento(rs.getString("FECHA_NACIMIENTO"));
                 p.setNumeroDocumento(rs.getInt("NUMERO_DOCUMENTO"));
                 p.setDireccion(rs.getString("DIRECCION"));
                 listaPersonas.add(p);
@@ -96,5 +105,35 @@ public class PersonaDAO {
        return listaPersonas;
     }
    
-    
+    public String actualizarPersona(Persona p){
+        String query = """
+                       UPDATE PERSONA 
+                        SET 
+                        NOMBRES = ?, 
+                        APELLIDOS = ?,
+                        FECHA_NACIMIENTO = ?,
+                        NUMERO_DOCUMENTO = ?,
+                        DIRECCION = ?
+                        WHERE
+                        ID_PERSONA = ?
+                       """;
+        try(PreparedStatement ps = connection.prepareStatement(query)){
+            ps.setString(1, p.getNombres());
+            ps.setString(2, p.getApellidos());
+            ps.setString(3, p.getFechaNacimiento());
+            ps.setInt(4, p.getNumeroDocumento());
+            ps.setString(5, p.getDireccion());
+            ps.setInt(6, p.getIdPersona());
+            //ejecutar
+            ps.execute();
+            connection.commit();
+            return "Persona Actualizada con Éxito";
+        } catch (SQLException e) {
+            try {
+                connection.rollback();
+            } catch (Exception ex) {
+            }
+            return "Persona no Actualizada: " + e.getMessage();
+        }
+    }
 }

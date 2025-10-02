@@ -9,6 +9,9 @@ import javax.swing.table.DefaultTableModel;
 
 public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
 
+    int idPersona ;
+    int validaGuardarActulizar = 0;
+    
     public JInternalFrameCrudPersona() {
         initComponents();
         this.setSize(new Dimension(800,650));
@@ -65,6 +68,8 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         tablePersona = new javax.swing.JTable();
         btnGuardar = new javax.swing.JButton();
         btnActualizar = new javax.swing.JButton();
+        btnGuardar1 = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
 
         setClosable(true);
         setIconifiable(true);
@@ -143,12 +148,38 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         jPanel1.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 400, 210, 30));
 
         btnActualizar.setText("ACTUALIZAR");
+        btnActualizar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnActualizarMouseClicked(evt);
+            }
+        });
         btnActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnActualizarActionPerformed(evt);
             }
         });
         jPanel1.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 540, 210, 30));
+
+        btnGuardar1.setText("GUARDAR");
+        btnGuardar1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnGuardar1MouseClicked(evt);
+            }
+        });
+        btnGuardar1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardar1ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnGuardar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 400, 210, 30));
+
+        btnLimpiar.setText("LIMPIAR");
+        btnLimpiar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnLimpiarMouseClicked(evt);
+            }
+        });
+        jPanel1.add(btnLimpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 450, 200, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 790, 620));
 
@@ -177,6 +208,7 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         System.out.println("Apellidos: " + textApellidos.getText());
         
         Persona p = new Persona();
+        p.setIdPersona(idPersona);
         p.setNombres(textNombres.getText());
         p.setApellidos(textApellidos.getText());
         p.setFechaNacimiento(textFechaNacimiento.getText());
@@ -184,11 +216,18 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         p.setNumeroDocumento(Integer.parseInt(textDocumento.getText()));
 
         PersonaDAO personaDAO = new PersonaDAO();
-        String mensaje = personaDAO.insertarPersona(p);
+        String mensaje = "";
+        if(this.validaGuardarActulizar == 0){
+            System.out.println("aqui va a guardar");
+            mensaje = personaDAO.insertarPersona(p);
+        }else{
+            System.out.println("aqui va a actualizar");
+            mensaje = personaDAO.actualizarPersona(p);
+            
+        }
         
         listarPersona();
         JOptionPane.showMessageDialog(this, mensaje);
-        
         System.out.println(mensaje);
     }//GEN-LAST:event_btnGuardarMouseClicked
 
@@ -204,11 +243,50 @@ public class JInternalFrameCrudPersona extends javax.swing.JInternalFrame {
         JOptionPane.showMessageDialog(this, mensaje);
     }//GEN-LAST:event_btnEliminarMouseClicked
 
+    private void btnActualizarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnActualizarMouseClicked
+        
+        this.validaGuardarActulizar = 1;
+        
+        int filaSeleccionada = tablePersona.getSelectedRow();
+        this.idPersona = Integer.parseInt(modeloTabla.getValueAt(filaSeleccionada, 0).toString());
+        String nombres = modeloTabla.getValueAt(filaSeleccionada, 1).toString();
+        String apllidos = modeloTabla.getValueAt(filaSeleccionada, 2).toString();
+        int numero = Integer.parseInt(modeloTabla.getValueAt(filaSeleccionada, 3).toString());
+        String direcion = modeloTabla.getValueAt(filaSeleccionada, 4).toString();
+        String fechaNac = modeloTabla.getValueAt(filaSeleccionada, 5).toString();
+
+        textNombres.setText(nombres);
+        textApellidos.setText(apllidos);
+        textDocumento.setText(numero+"");
+        textDireccion.setText(direcion);
+        textFechaNacimiento.setText(fechaNac);
+              
+    }//GEN-LAST:event_btnActualizarMouseClicked
+
+    private void btnGuardar1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardar1MouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardar1MouseClicked
+
+    private void btnGuardar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardar1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardar1ActionPerformed
+
+    private void btnLimpiarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnLimpiarMouseClicked
+        textNombres.setText("");
+        textApellidos.setText("");
+        textFechaNacimiento.setText("");
+        textDocumento.setText("");
+        textDireccion.setText("");
+        validaGuardarActulizar = 0;
+    }//GEN-LAST:event_btnLimpiarMouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnActualizar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnGuardar;
+    private javax.swing.JButton btnGuardar1;
+    private javax.swing.JButton btnLimpiar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
